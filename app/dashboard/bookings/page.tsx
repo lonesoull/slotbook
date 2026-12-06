@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { Booking } from '@/lib/types';
-import { addDays, dayKey, fmtDayLabel, fmtTime, weekdayOf } from '@/lib/format';
+import { addDays, dayKey, fmtDayLabel, fmtTime } from '@/lib/format';
 import { useBusiness } from '../context';
 import BookingPanel, { BOOKING_SELECT } from '../BookingPanel';
 
@@ -10,8 +10,8 @@ export default function Calendar() {
   const { business } = useBusiness();
   const tz = business.timezone;
   const todayKey = dayKey(new Date(), tz);
-  const thisMonday = addDays(todayKey, -((weekdayOf(todayKey) + 6) % 7));
-  const [weekStart, setWeekStart] = useState(thisMonday);
+  // start on today so upcoming bookings are always visible; move a week at a time
+  const [weekStart, setWeekStart] = useState(todayKey);
   const [showCancelled, setShowCancelled] = useState(false);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [open, setOpen] = useState<Booking | null>(null);
@@ -24,7 +24,7 @@ export default function Calendar() {
     const { data } = await supabase().from('bookings').select(BOOKING_SELECT).gte('starts_at', from).lt('starts_at', to).order('starts_at');
     const list = (data || []) as unknown as Booking[];
     setBookings(list);
-    setOpen((o) => (o ? list.find((b) => b.id === o.id) || null : null));
+    setOpen((o) => (o ? list.find((b) => b.id === o.id) || o : null));
   }, [weekStart]);
   useEffect(() => { load(); }, [load]);
 
@@ -37,7 +37,7 @@ export default function Calendar() {
         <div><h1>Calendar</h1><p className="muted">{fmtDayLabel(days[0], { day: 'numeric', month: 'long' })} – {fmtDayLabel(days[6], { day: 'numeric', month: 'long', year: 'numeric' })} · {count} bookings</p></div>
         <div className="row" style={{ gap: 8 }}>
           <button className="btn ghost sm" onClick={() => setWeekStart(addDays(weekStart, -7))} aria-label="Previous week">← Prev</button>
-          <button className="btn ghost sm" onClick={() => setWeekStart(thisMonday)} disabled={weekStart === thisMonday}>This week</button>
+          <button className="btn ghost sm" onClick={() => setWeekStart(todayKey)} disabled={weekStart === todayKey}>Today</button>
           <button className="btn ghost sm" onClick={() => setWeekStart(addDays(weekStart, 7))} aria-label="Next week">Next →</button>
           <label className="row small" style={{ gap: 6 }}><input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} />Show cancelled</label>
         </div>

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import type { Booking, BookingStatus } from '@/lib/types';
@@ -9,8 +9,11 @@ import { useBusiness } from './context';
 export const BOOKING_SELECT = 'id, starts_at, ends_at, price, status, notes, service:services(name), client:clients(name, email, phone), invoice:invoices(id)';
 const LABEL: Record<BookingStatus, string> = { confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled', no_show: 'No-show' };
 
-export default function BookingPanel({ b, onChange, onClose }: { b: Booking; onChange: () => void; onClose?: () => void }) {
+export default function BookingPanel({ b: initial, onChange, onClose }: { b: Booking; onChange: () => void; onClose?: () => void }) {
   const { business } = useBusiness();
+  // keep our own copy so the panel stays open (and current) even if the parent list no longer contains this booking
+  const [b, setB] = useState<Booking>(initial);
+  useEffect(() => { setB(initial); }, [initial]);
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -18,8 +21,8 @@ export default function BookingPanel({ b, onChange, onClose }: { b: Booking; onC
 
   async function setStatus(status: BookingStatus) {
     setBusy(true); setErr('');
-    const { error } = await supabase().from('bookings').update({ status }).eq('id', b.id);
-    if (error) setErr(errText(error)); else onChange();
+    const { data, error } = await supabase().from('bookings').update({ status }).eq('id', b.id).select(BOOKING_SELECT).single();
+    if (error) setErr(errText(error)); else { setB(data as unknown as Booking); onChange(); }
     setBusy(false);
   }
   async function invoice() {

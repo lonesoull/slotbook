@@ -40,7 +40,6 @@ export default function Overview() {
         .reduce((s, i) => s + Number(i.total), 0),
       services: svc.count || 0,
     });
-    setOpen((o) => (o ? list.find((b) => b.id === o.id) || null : null));
   }, [tz]);
   useEffect(() => { load(); }, [load]);
 

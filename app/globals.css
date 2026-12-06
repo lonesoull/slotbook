@@ -50,6 +50,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
 .side{background:var(--ink);color:#cfd6e2;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .side .brand{color:#fff;margin:0 6px 18px}
+.side .brand-mark{background:var(--accent);color:var(--ink)}
 .side a.nav{color:#cfd6e2;text-decoration:none;padding:9px 12px;border-radius:9px;font-weight:500;font-size:.93rem}
 .side a.nav:hover{background:#22324A;color:#fff}
 .side a.nav.on{background:#22324A;color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
