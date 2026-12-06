@@ -1,7 +1,7 @@
 # Case study: SlotBook, booking and invoicing for appointment businesses
 
 **Type:** Studio project (portfolio) · **Built by:** Northlane Studio
-**Code:** github.com/lonesoull/slotbook
+**Live:** https://slotbook-northlane.vercel.app · **Code:** github.com/lonesoull/slotbook
 
 ## The problem
 Small salons, tutors and clinics take bookings by phone and WhatsApp, double-book by accident, and chase payments by hand. Big booking platforms charge monthly fees and commission.

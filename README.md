@@ -1,5 +1,7 @@
 # SlotBook
 
+**Live: https://slotbook-northlane.vercel.app**
+
 **Online booking and invoicing for salons, tutors and small studios.** A full-stack portfolio project by [Northlane Studio](https://northlanestudio.netlify.app).
 
 - **Public booking page** (`/b/your-business`): clients choose a service, a day and a free time slot, then get an "Add to calendar" file.
@@ -21,7 +23,7 @@ supabase/tests/        SQL tests (double-booking, security between businesses, i
 ## Setup
 1. **Database:** in Supabase, open **SQL Editor → New query**, paste all of `supabase/schema.sql` and click **Run**.
 2. **Deploy:** in Vercel, **Add New → Project**, import this repo, and click **Deploy**. No settings are needed.
-3. **Login emails:** in Supabase, go to **Authentication → URL Configuration**. Set **Site URL** to your Vercel address and add `https://YOUR-APP.vercel.app/**` under **Redirect URLs**.
+3. **Login emails:** in Supabase, go to **Authentication → URL Configuration**. Set **Site URL** to your Vercel address and add `https://slotbook-northlane.vercel.app/**` under **Redirect URLs**.
 4. **Online payments (optional, test mode):** in Vercel, go to **Settings → Environment Variables** and add:
    - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (Razorpay Dashboard → Test mode → API Keys)
    - `SUPABASE_SECRET_KEY` (Supabase → Project Settings → API Keys → secret key)
