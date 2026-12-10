@@ -30,6 +30,8 @@ supabase/tests/        SQL tests (double-booking, security between businesses, i
 
    Then redeploy. **Never commit these values.**
 
+For a paying client, follow [CLIENT-SETUP.md](CLIENT-SETUP.md): each client gets their own database, site and payment keys.
+
 ## Run locally
 ```bash
 npm install
